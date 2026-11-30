@@ -9111,7 +9111,7 @@ async function movimentarContainerPorDrag(
 
 
     const empilhamentoValido =
-        validarEmpilhamento();
+        validarEmpilhamento(container);
 
 
     /* =========================================
@@ -9479,7 +9479,7 @@ async function movimentarContainerSelecionadoMapa(
 
 
     const empilhamentoValido =
-        validarEmpilhamento();
+        validarEmpilhamento(container);
 
 
     APP.pracaSelecionada =
