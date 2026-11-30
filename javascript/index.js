@@ -3199,13 +3199,36 @@ for(const posicao of posicoesInferiores){
 
 
 
+
 function validarRetiradaContainer(container){
 
-    const localAtual = obterLocalizacao(container);
+    const registro =
+        buscarContainerNoEstoque(container);
+
+    const localAtual =
+        obterLocalizacao(container) ||
+        registro?.localizacaoTSV;
 
     if(!localAtual){
         return true;
     }
+
+    const conflitoOrigem =
+        obterConflitoNaPosicao(localAtual);
+
+    if(conflitoOrigem){
+
+        alert(
+            `Não é possível retirar ${container}.\n\n` +
+            `A posição ${localAtual} possui ` +
+            `${conflitoOrigem.length} contêineres conflitantes.\n\n` +
+            `Regularize a localização antes de movimentar.`
+        );
+
+        return false;
+
+    }
+
 
     const texto = String(localAtual)
         .trim()
