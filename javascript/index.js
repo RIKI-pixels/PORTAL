@@ -3133,16 +3133,21 @@ for(let n = nivel + 1; n <= 4; n++){
         const containerSuperior =
             obterContainerNaPosicao(posicao);
 
-        if(containerSuperior){
 
-            alert(
-                `Não é possível retirar ${container}.\n\n` +
-                `Existe o contêiner ${containerSuperior} ` +
-                `acima, na posição ${posicao}.`
-            );
+if(containerSuperior){
 
-            return false;
-        }
+    const localizacaoSuperior =
+        obterLocalizacao(containerSuperior) || posicao;
+
+    alert(
+        `Não é possível retirar ${container}.\n\n` +
+        `Existe o contêiner ${containerSuperior} ` +
+        `acima, na posição ${localizacaoSuperior}.`
+    );
+
+    return false;
+}
+
 
     }
 
