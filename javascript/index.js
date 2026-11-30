@@ -2885,6 +2885,62 @@ function identificarPosicaoFisica(valor){
 }
 
 
+function obterConflitosMapa(){
+
+    const grupos = new Map();
+    const conflitos = new Map();
+
+    const localizacoesPortal = obterLocalizacoes();
+
+    for(const item of APP.dadosEstoque){
+
+        const container =
+            normalizarContainer(item.container);
+
+        const localizacao =
+            localizacoesPortal[container] ||
+            item.localizacaoTSV;
+
+        const posicao =
+            identificarPosicaoFisica(localizacao);
+
+        if(!container || !posicao){
+            continue;
+        }
+
+        if(!grupos.has(posicao)){
+            grupos.set(posicao, new Map());
+        }
+
+        grupos.get(posicao).set(container, {
+
+            container,
+            localizacao,
+            cliente: item.cliente,
+            estado: item.estado
+
+        });
+
+    }
+
+    for(const [posicao, unidades] of grupos){
+
+        if(unidades.size > 1){
+
+            conflitos.set(
+                posicao,
+                Array.from(unidades.values())
+            );
+
+        }
+
+    }
+
+    return conflitos;
+
+}
+
+
 function obterContainerNaPosicao(posicao){
 
     const posicaoProcurada =
