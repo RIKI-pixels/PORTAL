@@ -2937,7 +2937,7 @@ function buscarContainerNoEstoque(numero){
 
 
 
-function validarEmpilhamentofunction validarEmpilhamento(containerMovimentado = null){
+function validarEmpilhamento(containerMovimentado = null){
 
     const destino = APP.destinoSelecionado;
 
