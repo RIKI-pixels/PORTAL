@@ -2923,6 +2923,38 @@ function obterConflitosMapa(){
 
     }
 
+ 
+for(const [numero, localizacao] of Object.entries(localizacoesPortal)){
+
+    const container = normalizarContainer(numero);
+
+    const posicao =
+        identificarPosicaoFisica(localizacao);
+
+    if(!container || !posicao){
+        continue;
+    }
+
+    if(!grupos.has(posicao)){
+        grupos.set(posicao, new Map());
+    }
+
+    if(!grupos.get(posicao).has(container)){
+
+        grupos.get(posicao).set(container, {
+
+            container,
+            localizacao,
+            cliente: "",
+            estado: ""
+
+        });
+
+    }
+
+}
+
+
     for(const [posicao, unidades] of grupos){
 
         if(unidades.size > 1){
