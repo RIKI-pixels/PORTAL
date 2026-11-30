@@ -3288,10 +3288,28 @@ for(let n = nivel + 1; n <= 4; n++){
 
     }
 
-    for(const posicao of posicoesSuperiores){
 
-        const containerSuperior =
-            obterContainerNaPosicao(posicao);
+for(const posicao of posicoesSuperiores){
+
+    const conflitoSuperior =
+        obterConflitoNaPosicao(posicao);
+
+    if(conflitoSuperior){
+
+        alert(
+            `Não é possível retirar ${container}.\n\n` +
+            `Existe uma posição conflitante acima, ` +
+            `na localização ${conflitoSuperior[0].localizacao}.\n\n` +
+            `Contêineres envolvidos: ${conflitoSuperior.length}.\n\n` +
+            `Regularize as localizações antes de movimentar.`
+        );
+
+        return false;
+
+    }
+
+    const containerSuperior =
+        obterContainerNaPosicao(posicao);
 
 
 if(containerSuperior){
