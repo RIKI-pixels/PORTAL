@@ -9562,16 +9562,14 @@ async function movimentarContainerSelecionadoMapa(
     VALIDA SE PODE RETIRAR
     ========================================= */
 
-    if(
-        origem &&
-        !validarRetiradaContainer(
-            container
-        )
-    ){
+if(
+    !validarRetiradaContainer(
+        container
+    )
+){
 
-        return;
-    }
-
+    return;
+}
 
     /* =========================================
     INTERPRETA DESTINO
