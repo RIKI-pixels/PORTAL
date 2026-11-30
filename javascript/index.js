@@ -3144,7 +3144,23 @@ for(let n = 1; n < nivel; n++){
 
     // Verifica se existem contêineres nos níveis inferiores
 
+
 for(const posicao of posicoesInferiores){
+
+    const conflitoInferior =
+        obterConflitoNaPosicao(posicao);
+
+    if(conflitoInferior){
+
+        console.warn(
+            "Nível inferior bloqueado por conflito:",
+            posicao,
+            conflitoInferior
+        );
+
+        return false;
+
+    }
 
     const containerInferior =
         obterContainerNaPosicao(posicao);
