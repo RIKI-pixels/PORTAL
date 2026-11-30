@@ -3118,6 +3118,24 @@ for(let n = 1; n < nivel; n++){
 
     }
 
+ 
+    // Não permite ocupar uma posição com conflito
+    const conflitoDestino =
+        obterConflitoNaPosicao(texto);
+
+    if(conflitoDestino){
+
+        console.warn(
+            "Posição bloqueada por conflito:",
+            texto,
+            conflitoDestino
+        );
+
+        return false;
+
+    }
+
+
     // Não permite ocupar uma posição já utilizada
     if(obterContainerNaPosicao(texto)){
         console.warn("Posição ocupada:", texto);
