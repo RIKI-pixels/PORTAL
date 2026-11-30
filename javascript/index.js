@@ -2941,6 +2941,21 @@ function obterConflitosMapa(){
 }
 
 
+function obterConflitoNaPosicao(posicao){
+
+    const posicaoFisica =
+        identificarPosicaoFisica(posicao);
+
+    if(!posicaoFisica){
+        return null;
+    }
+
+    const conflitos = obterConflitosMapa();
+
+    return conflitos.get(posicaoFisica) || null;
+
+}
+
 function obterContainerNaPosicao(posicao){
 
     const posicaoProcurada =
