@@ -2844,6 +2844,7 @@ function obterLocalizacoes(){
 }
 
 
+
 function identificarPosicaoFisica(valor){
 
     if(!valor){
@@ -2855,34 +2856,60 @@ function identificarPosicaoFisica(valor){
         .toUpperCase()
         .replace(/\s+/g, "");
 
-    // Formato TSV: A01-A-1-1
+    let praca;
+    let linha;
+    let pilha;
+    let nivel;
+
+    // Formato TSV
     const tsv = interpretarLocalizacaoTSV(texto);
 
     if(tsv){
 
-        const pilha =
-            "ABCDEF".indexOf(tsv.lastro) + 1;
+        praca = tsv.praca;
+        linha = Number(tsv.linha);
+        pilha = "ABCDEF".indexOf(tsv.lastro) + 1;
+        nivel = Number(tsv.nivel);
 
-        return `${tsv.praca}-${tsv.linha}-${pilha}-${tsv.nivel}`;
+    }else{
+
+        // Formato MAPA
+        const mapa = texto.match(
+            /^([A-D])-(\d{1,2})-([1-6])-([1-4])$/
+        );
+
+        if(!mapa){
+            return null;
+        }
+
+        praca = mapa[1];
+        linha = Number(mapa[2]);
+        pilha = Number(mapa[3]);
+        nivel = Number(mapa[4]);
+
     }
 
-    // Formato do MAPA: A-01-1-1
-    const mapa = texto.match(
-        /^([A-D])-(\d{1,2})-([1-6])-([1-4])$/
-    );
-
-    if(mapa){
-
-        const praca = mapa[1];
-        const linha = mapa[2].padStart(2, "0");
-        const pilha = Number(mapa[3]);
-        const nivel = Number(mapa[4]);
-
-        return `${praca}-${linha}-${pilha}-${nivel}`;
+    // Validação dos limites físicos do pátio
+    if(
+        !PRACAS_PATIO[praca] ||
+        !LASTROS_POR_PRACA[praca] ||
+        !Number.isInteger(linha) ||
+        !Number.isInteger(pilha) ||
+        !Number.isInteger(nivel) ||
+        linha < 1 ||
+        linha > PRACAS_PATIO[praca] ||
+        pilha < 1 ||
+        pilha > LASTROS_POR_PRACA[praca] ||
+        nivel < 1 ||
+        nivel > 4
+    ){
+        return null;
     }
 
-    return null;
+    return `${praca}-${String(linha).padStart(2, "0")}-${pilha}-${nivel}`;
+
 }
+
 
 
 function obterConflitosMapa(){
