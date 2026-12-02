@@ -2988,6 +2988,7 @@ function obterConflitoNaPosicao(posicao){
 
 }
 
+
 function obterContainerNaPosicao(posicao){
 
     const posicaoProcurada =
@@ -2998,20 +2999,53 @@ function obterContainerNaPosicao(posicao){
     }
 
     const localizacoes = obterLocalizacoes();
+    const ocupantes = new Set();
 
-    for(const container in localizacoes){
+    // Consulta as localizações do Supabase
+    for(const [numero, localizacao] of Object.entries(localizacoes)){
 
         const posicaoRegistrada =
-            identificarPosicaoFisica(
-                localizacoes[container]
-            );
+            identificarPosicaoFisica(localizacao);
 
         if(posicaoRegistrada === posicaoProcurada){
-            return container;
+
+            ocupantes.add(
+                normalizarContainer(numero)
+            );
+
         }
+
+    }
+
+    // Consulta as localizações do TSV
+    for(const item of APP.dadosEstoque){
+
+        const container =
+            normalizarContainer(item.container);
+
+        if(!container || localizacoes[container]){
+            continue;
+        }
+
+        const posicaoRegistrada =
+            identificarPosicaoFisica(item.localizacaoTSV);
+
+        if(posicaoRegistrada === posicaoProcurada){
+
+            ocupantes.add(container);
+
+        }
+
+    }
+
+    if(ocupantes.size === 1){
+
+        return Array.from(ocupantes)[0];
+
     }
 
     return null;
+
 }
 
 
