@@ -8152,8 +8152,11 @@ function renderizarPracaCompacta(
     }
 
 
-    let totalContainers =
-        0;
+const indiceOcupacao =
+    construirIndiceOcupacaoMapa();
+
+let totalContainers =
+    0;
 
 
     let html = `
@@ -8239,10 +8242,11 @@ function renderizarPracaCompacta(
                     `${linha}-${pilha}-${nivel}`;
 
 
-                const container =
-                    obterContainerNaPosicao(
-                        posicao
-                    );
+const container =
+    obterContainerNaPosicao(
+        posicao,
+        indiceOcupacao
+    );
 
 
                 const ocupado =
