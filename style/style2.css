@@ -3660,3 +3660,29 @@ table {
         padding: 20px;
     }
 }
+
+
+/* ==========================================================
+   MAPA - POSIÇÕES CONFLITANTES
+========================================================== */
+
+.mapa-linha-popup-nivel.conflito {
+    cursor: pointer;
+}
+
+.mapa-linha-popup-nivel.conflito strong {
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.mapa-linha-popup-nivel.conflito span {
+    color: #fecaca;
+    font-size: 7px;
+    font-weight: 600;
+}
+
+.mapa-linha-popup-nivel.conflito:hover {
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, .25);
+}
+
