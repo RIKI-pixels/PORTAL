@@ -2981,78 +2981,12 @@ function construirIndiceOcupacaoMapa(){
 }
 
 
-
 function obterConflitosMapa(){
 
-    const grupos = new Map();
+    const indice = construirIndiceOcupacaoMapa();
     const conflitos = new Map();
 
-    const localizacoesPortal = obterLocalizacoes();
-
-    for(const item of APP.dadosEstoque){
-
-        const container =
-            normalizarContainer(item.container);
-
-        const localizacao =
-            localizacoesPortal[container] ||
-            item.localizacaoTSV;
-
-        const posicao =
-            identificarPosicaoFisica(localizacao);
-
-        if(!container || !posicao){
-            continue;
-        }
-
-        if(!grupos.has(posicao)){
-            grupos.set(posicao, new Map());
-        }
-
-        grupos.get(posicao).set(container, {
-
-            container,
-            localizacao,
-            cliente: item.cliente,
-            estado: item.estado
-
-        });
-
-    }
-
- 
-for(const [numero, localizacao] of Object.entries(localizacoesPortal)){
-
-    const container = normalizarContainer(numero);
-
-    const posicao =
-        identificarPosicaoFisica(localizacao);
-
-    if(!container || !posicao){
-        continue;
-    }
-
-    if(!grupos.has(posicao)){
-        grupos.set(posicao, new Map());
-    }
-
-    if(!grupos.get(posicao).has(container)){
-
-        grupos.get(posicao).set(container, {
-
-            container,
-            localizacao,
-            cliente: "",
-            estado: ""
-
-        });
-
-    }
-
-}
-
-
-    for(const [posicao, unidades] of grupos){
+    for(const [posicao, unidades] of indice){
 
         if(unidades.size > 1){
 
