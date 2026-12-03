@@ -3020,62 +3020,27 @@ function obterConflitoNaPosicao(posicao){
 }
 
 
+
 function obterContainerNaPosicao(posicao){
 
-    const posicaoProcurada =
+    const posicaoFisica =
         identificarPosicaoFisica(posicao);
 
-    if(!posicaoProcurada){
+    if(!posicaoFisica){
         return null;
     }
 
-    const localizacoes = obterLocalizacoes();
-    const ocupantes = new Set();
+    const indice =
+        construirIndiceOcupacaoMapa();
 
-    // Consulta as localizações do Supabase
-    for(const [numero, localizacao] of Object.entries(localizacoes)){
+    const unidades =
+        indice.get(posicaoFisica);
 
-        const posicaoRegistrada =
-            identificarPosicaoFisica(localizacao);
-
-        if(posicaoRegistrada === posicaoProcurada){
-
-            ocupantes.add(
-                normalizarContainer(numero)
-            );
-
-        }
-
+    if(!unidades || unidades.size !== 1){
+        return null;
     }
 
-    // Consulta as localizações do TSV
-    for(const item of APP.dadosEstoque){
-
-        const container =
-            normalizarContainer(item.container);
-
-        if(!container || localizacoes[container]){
-            continue;
-        }
-
-        const posicaoRegistrada =
-            identificarPosicaoFisica(item.localizacaoTSV);
-
-        if(posicaoRegistrada === posicaoProcurada){
-
-            ocupantes.add(container);
-
-        }
-
-    }
-
-    if(ocupantes.size === 1){
-
-        return Array.from(ocupantes)[0];
-
-    }
-
-    return null;
+    return unidades.keys().next().value;
 
 }
 
