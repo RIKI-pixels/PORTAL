@@ -8687,6 +8687,63 @@ html += `
     conteudo.innerHTML =
         html;
 
+ 
+// Consulta das unidades em conflito
+conteudo
+    .querySelectorAll(
+        ".mapa-linha-popup-nivel.conflito"
+    )
+    .forEach(nivel => {
+
+        nivel.addEventListener("click", () => {
+
+            const posicao =
+                nivel.dataset.posicao;
+
+            const unidades =
+                obterConflitoNaPosicao(posicao);
+
+            if(!unidades){
+
+                alert(
+                    "Esta posição não possui mais conflitos."
+                );
+
+                return;
+
+            }
+
+            const detalhes = unidades.map((item, i) => {
+
+                const estado =
+                    item.estado === "C"
+                        ? "CHEIO"
+                        : item.estado === "V"
+                            ? "VAZIO"
+                            : item.estado || "NÃO INFORMADO";
+
+                return (
+                    `${i + 1}. ${item.container}\n` +
+                    `Cliente: ${item.cliente || "NÃO INFORMADO"}\n` +
+                    `Localização: ${item.localizacao}\n` +
+                    `Estado: ${estado}`
+                );
+
+            }).join("\n\n");
+
+            alert(
+                `CONFLITO DE LOCALIZAÇÃO\n\n` +
+                `Posição: ${posicao}\n` +
+                `Unidades envolvidas: ${unidades.length}\n\n` +
+                detalhes +
+                "\n\nMovimentação bloqueada até regularização."
+            );
+
+        });
+
+    });
+
+
  /* ==========================================================
 MOVIMENTAÇÃO VINDO DO ESTOQUE
 ========================================================== */
