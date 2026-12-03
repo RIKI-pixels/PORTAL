@@ -2912,6 +2912,76 @@ function identificarPosicaoFisica(valor){
 
 
 
+function construirIndiceOcupacaoMapa(){
+
+    const indice = new Map();
+    const localizacoesPortal = obterLocalizacoes();
+
+    function adicionar(container, localizacao, cliente, estado){
+
+        container = normalizarContainer(container);
+
+        const posicao =
+            identificarPosicaoFisica(localizacao);
+
+        if(!container || !posicao){
+            return;
+        }
+
+        if(!indice.has(posicao)){
+            indice.set(posicao, new Map());
+        }
+
+        if(!indice.get(posicao).has(container)){
+
+            indice.get(posicao).set(container, {
+
+                container,
+                localizacao,
+                cliente,
+                estado
+
+            });
+
+        }
+
+    }
+
+    // Registros presentes no estoque
+    for(const item of APP.dadosEstoque){
+
+        const container =
+            normalizarContainer(item.container);
+
+        adicionar(
+
+            container,
+            localizacoesPortal[container] || item.localizacaoTSV,
+            item.cliente,
+            item.estado
+
+        );
+
+    }
+
+    // Registros exclusivos do Supabase
+    for(const [container, localizacao] of Object.entries(localizacoesPortal)){
+
+        adicionar(
+            container,
+            localizacao,
+            "",
+            ""
+        );
+
+    }
+
+    return indice;
+
+}
+
+
+
 function obterConflitosMapa(){
 
     const grupos = new Map();
