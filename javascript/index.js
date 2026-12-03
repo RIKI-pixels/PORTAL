@@ -8378,16 +8378,28 @@ miniPilhasHTML += `
     RESUMO DO CABEÇALHO
     =========================================*/
 
-    if(resumo){
 
-        resumo.textContent =
-            `${totalContainers} ${
-                totalContainers === 1
-                    ? "container"
-                    : "containers"
-            }`;
+if(resumo){
 
-    }
+    const capacidade =
+        quantidadeLinhas *
+        (LASTROS_POR_PRACA[praca] || 4) * 4;
+
+    const totalConflitos =
+        conteudo.querySelectorAll(
+            ".mapa-mini-nivel.conflito"
+        ).length;
+
+    const semRegistro =
+        capacidade - totalContainers - totalConflitos;
+
+    resumo.textContent =
+        `${totalContainers} ocupados • ` +
+        `${totalConflitos} conflitos • ` +
+        `${semRegistro} sem registro`;
+
+}
+
 
 
     /*
