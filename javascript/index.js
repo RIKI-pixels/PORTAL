@@ -8207,8 +8207,8 @@ let totalContainers =
             )}`;
 
 
-        let ocupadosLinha =
-            0;
+let ocupadosLinha = 0;
+let conflitosLinha = 0;
 
 
         let miniPilhasHTML =
@@ -8263,6 +8263,12 @@ if(ocupado){
 
     ocupadosLinha++;
     totalContainers++;
+
+}
+
+if(conflito){
+
+    conflitosLinha++;
 
 }
 
@@ -8331,7 +8337,7 @@ miniPilhasHTML += `
                     </strong>
 
                     <span>
-                        ${ocupadosLinha}/${quantidadeLastros * 4}
+                        ${ocupadosLinha + conflitosLinha}/${quantidadeLastros * 4}
                     </span>
 
                 </div>
@@ -8344,18 +8350,28 @@ miniPilhasHTML += `
                 </div>
 
 
-                <div class="mapa-mini-linha-rodape">
 
-                    <span>
-                        ${ocupadosLinha}
-                        ${
-                            ocupadosLinha === 1
-                                ? "container"
-                                : "containers"
-                        }
-                    </span>
+<div class="mapa-mini-linha-rodape">
 
-                </div>
+    <span>
+        ${ocupadosLinha} ocup.
+        ${
+            conflitosLinha > 0
+                ? `<strong style="color:#dc2626;">
+                    • ${conflitosLinha}
+                    ${conflitosLinha === 1 ? "conflito" : "conflitos"}
+                   </strong>`
+                : ""
+        }
+    </span>
+
+    <span>
+        ${quantidadeLastros * 4 - ocupadosLinha - conflitosLinha}
+        sem registro
+    </span>
+
+</div>
+
 
             </button>
 
