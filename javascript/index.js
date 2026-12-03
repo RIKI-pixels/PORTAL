@@ -3021,7 +3021,9 @@ function obterConflitoNaPosicao(posicao){
 
 
 
-function obterContainerNaPosicao(posicao){
+
+function obterContainerNaPosicao
+ (posicao, indice = null){
 
     const posicaoFisica =
         identificarPosicaoFisica(posicao);
@@ -3030,11 +3032,11 @@ function obterContainerNaPosicao(posicao){
         return null;
     }
 
-    const indice =
-        construirIndiceOcupacaoMapa();
+    const indiceAtual =
+        indice || construirIndiceOcupacaoMapa();
 
     const unidades =
-        indice.get(posicaoFisica);
+        indiceAtual.get(posicaoFisica);
 
     if(!unidades || unidades.size !== 1){
         return null;
@@ -3043,6 +3045,7 @@ function obterContainerNaPosicao(posicao){
     return unidades.keys().next().value;
 
 }
+
 
 
 function normalizarContainer(numero){
