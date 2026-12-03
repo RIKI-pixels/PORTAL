@@ -8787,13 +8787,26 @@ conteudo
     Atualiza resumo
     =========================================*/
  
-    if(resumo){
 
-        resumo.textContent =
-            `${totalContainers}/${quantidadeLastros * 4} ocupados`
+if(resumo){
 
-    }
+    const capacidade =
+        quantidadeLastros * 4;
 
+    const totalConflitos =
+        conteudo.querySelectorAll(
+            ".mapa-linha-popup-nivel.conflito"
+        ).length;
+
+    const semRegistro =
+        capacidade - totalContainers - totalConflitos;
+
+    resumo.textContent =
+        `${totalContainers} ocupados • ` +
+        `${totalConflitos} conflitos • ` +
+        `${semRegistro} sem registro`;
+
+}
 
  /*=========================================
 DRAG AND DROP 
