@@ -8249,52 +8249,66 @@ const container =
     );
 
 
-                const ocupado =
-                    Boolean(container);
 
+const unidades =
+    indiceOcupacao.get(posicao);
 
-                if(ocupado){
+const conflito =
+    unidades && unidades.size > 1;
 
-                    ocupadosLinha++;
-                    totalContainers++;
+const ocupado =
+    Boolean(container);
 
-                }
+if(ocupado){
 
+    ocupadosLinha++;
+    totalContainers++;
 
-                niveisHTML += `
+}
 
-                    <span
-                        class="
-                            mapa-mini-nivel
-                            ${
-                                ocupado
-                                    ? "ocupado"
-                                    : ""
-                            }
-                        "
-                        title="${
-                            ocupado
-                                ? `${posicao} - ${container}`
-                                : `${posicao} - VAZIO`
-                        }">
-                    </span>
+niveisHTML += `
 
-                `;
-
+    <span
+        class="
+            mapa-mini-nivel
+            ${
+                conflito
+                    ? "conflito"
+                    : ocupado
+                        ? "ocupado"
+                        : ""
             }
+        "
+        style="${
+            conflito
+                ? "background-color: #dc2626; border-color: #991b1b;"
+                : ""
+        }"
+        title="${
+            conflito
+                ? `${posicao} - CONFLITO (${unidades.size} containers)`
+                : ocupado
+                    ? `${posicao} - ${container}`
+                    : `${posicao} - SEM REGISTRO`
+        }">
+    </span>
 
+`;
 
-            miniPilhasHTML += `
+}
 
-                <div
-                    class="mapa-mini-pilha"
-                    title="Pilha ${pilha}">
+miniPilhasHTML += `
 
-                    ${niveisHTML}
+    <div
+        class="mapa-mini-pilha"
+        title="Pilha ${pilha}">
 
-                </div>
+        ${niveisHTML}
 
-            `;
+    </div>
+
+`;
+
 
         }
 
