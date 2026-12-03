@@ -9003,10 +9003,21 @@ function ativarDragDropTesteLinha(janela){
         );
 
 
-    niveis.forEach(nivel=>{
 
-        const container =
-            nivel.dataset.container;
+niveis.forEach(nivel=>{
+
+    // Bloqueia Drag and Drop em posições conflitantes
+    if(nivel.classList.contains("conflito")){
+
+        nivel.draggable = false;
+
+        return;
+
+    }
+
+    const container =
+        nivel.dataset.container;
+
 
         const posicao =
             nivel.dataset.posicao;
