@@ -8605,47 +8605,61 @@ const container =
     );
 
 
-            if(container){
 
-                totalContainers++;
+const unidades =
+    indiceOcupacao.get(posicao);
 
+const conflito =
+    unidades && unidades.size > 1;
+
+if(container){
+
+    totalContainers++;
+
+}
+
+html += `
+
+    <button
+        type="button"
+        class="
+            mapa-linha-popup-nivel
+            ${
+                conflito
+                    ? "conflito"
+                    : container
+                        ? "ocupado"
+                        : "vazio"
+            }
+        "
+        style="${
+            conflito
+                ? "background-color: #7f1d1d; border-color: #dc2626; color: #ffffff;"
+                : ""
+        }"
+        data-posicao="${posicao}"
+        data-container="${container || ""}">
+
+        <strong>
+
+            ${
+                conflito
+                    ? `CONFLITO (${unidades.size})`
+                    : container || "SEM REGISTRO"
             }
 
+        </strong>
 
-            html += `
+        <span>
 
-                <button
-                    type="button"
-                    class="
-                        mapa-linha-popup-nivel
-                        ${
-                            container
-                                ? "ocupado"
-                                : "vazio"
-                        }
-                    "
-                    data-posicao="${posicao}"
-                    data-container="${container || ""}">
+            ${posicao}
 
-                    <strong>
+        </span>
 
-                        ${
-                            container ||
-                            "VAZIO"
-                        }
+    </button>
 
-                    </strong>
+`;
 
-
-                    <span>
-
-                        ${posicao}
-
-                    </span>
-
-                </button>
-
-            `;
 
         }
 
