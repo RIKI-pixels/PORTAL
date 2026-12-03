@@ -3284,9 +3284,24 @@ function validarRetiradaContainer(container){
         obterLocalizacao(container) ||
         registro?.localizacaoTSV;
 
-    if(!localAtual){
-        return true;
-    }
+
+if(!localAtual){
+    return true;
+}
+
+// Valida os limites físicos da origem
+if(!identificarPosicaoFisica(localAtual)){
+
+    alert(
+        `Não é possível movimentar ${container}.\n\n` +
+        `A localização ${localAtual} está fora ` +
+        `dos limites físicos do pátio.\n\n` +
+        `Regularize a localização antes de movimentar.`
+    );
+
+    return false;
+
+}
 
     const conflitoOrigem =
         obterConflitoNaPosicao(localAtual);
