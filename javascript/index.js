@@ -3105,10 +3105,24 @@ function validarEmpilhamento(containerMovimentado = null){
 
     const destino = APP.destinoSelecionado;
 
-    if(!destino){
-        console.warn("Nenhum destino selecionado.");
-        return false;
-    }
+
+if(!destino){
+    console.warn("Nenhum destino selecionado.");
+    return false;
+}
+
+// Valida os limites físicos do pátio
+if(!identificarPosicaoFisica(destino)){
+
+    console.warn(
+        "Destino fora dos limites físicos do pátio:",
+        destino
+    );
+
+    return false;
+
+}
+
 
     const texto = String(destino)
         .trim()
