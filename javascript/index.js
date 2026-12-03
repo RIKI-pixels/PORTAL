@@ -8503,8 +8503,11 @@ function renderizarLinhaDetalhada(
     }
 
 
-    let totalContainers =
-        0;
+ const indiceOcupacao =
+    construirIndiceOcupacaoMapa();
+
+let totalContainers =
+    0;
 
   const quantidadeLastros =
     LASTROS_POR_PRACA[praca] || 4;
@@ -8581,10 +8584,11 @@ function renderizarLinhaDetalhada(
                 `${linha}-${pilha}-${nivel}`;
 
 
-            const container =
-                obterContainerNaPosicao(
-                    posicao
-                );
+const container =
+    obterContainerNaPosicao(
+        posicao,
+        indiceOcupacao
+    );
 
 
             if(container){
