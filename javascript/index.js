@@ -1156,10 +1156,13 @@ function criarRegistroEstoque(linha){
                 ? localizacaoTSV.localizacao
                 : "",
 
-        // Localização original da planilha
-        localizacaoTSV: localizacaoTSV
-            ? localizacaoTSV.localizacao
-            : ""
+// Localização interpretada da planilha
+localizacaoTSV: localizacaoTSV
+    ? localizacaoTSV.localizacao
+    : "",
+
+// Localização original, antes da interpretação
+localizacaoTSVOriginal: String(linha[5] ?? "").trim()
 
     };
 
