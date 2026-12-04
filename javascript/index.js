@@ -3252,17 +3252,29 @@ for(const posicao of posicoesInferiores){
 
 function validarRetiradaContainer(container){
 
-    const registro =
-        buscarContainerNoEstoque(container);
 
-    const localAtual =
-        obterLocalizacao(container) ||
-        registro?.localizacaoTSV;
+const registro =
+    buscarContainerNoEstoque(container);
 
+const localAtual =
+    obterLocalizacao(container) ||
+    registro?.localizacaoTSV ||
+    registro?.localizacaoTSVOriginal ||
+    "";
 
-if(!localAtual){
+const localizacaoNormalizada =
+    String(localAtual)
+        .trim()
+        .replace(/\s+/g, "");
+
+// Unidade sem localização informada
+if(
+    !localizacaoNormalizada ||
+    localizacaoNormalizada === "--0-0"
+){
     return true;
 }
+
 
 // Valida os limites físicos da origem
 if(!identificarPosicaoFisica(localAtual)){
